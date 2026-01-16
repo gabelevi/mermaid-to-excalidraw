@@ -10,6 +10,28 @@ describe("Test Utils", () => {
       expect(entityCodesToText("#9829;")).toBe("♥");
       expect(entityCodesToText("#6672;")).toBe("ᨐ");
     });
+
+    it("should convert <br> tags to newlines", () => {
+      expect(entityCodesToText("Hello<br>World")).toBe("Hello\nWorld");
+      expect(entityCodesToText("Hello<br/>World")).toBe("Hello\nWorld");
+      expect(entityCodesToText("Hello<br />World")).toBe("Hello\nWorld");
+    });
+
+    it("should convert <br> tags case-insensitively", () => {
+      expect(entityCodesToText("Hello<BR>World")).toBe("Hello\nWorld");
+      expect(entityCodesToText("Hello<Br>World")).toBe("Hello\nWorld");
+      expect(entityCodesToText("Hello<BR/>World")).toBe("Hello\nWorld");
+    });
+
+    it("should handle multiple <br> tags", () => {
+      expect(entityCodesToText("Line1<br>Line2<br>Line3")).toBe(
+        "Line1\nLine2\nLine3"
+      );
+    });
+
+    it("should handle <br> with entity codes", () => {
+      expect(entityCodesToText("#9829;<br>World")).toBe("♥\nWorld");
+    });
   });
 
   describe("Test getTransformAttr", () => {

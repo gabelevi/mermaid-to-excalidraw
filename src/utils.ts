@@ -13,7 +13,12 @@ export const entityCodesToText = (input: string): string => {
   // Render the decimal code as html character, eg &#9829; => ♥
   const element = document.createElement("textarea");
   element.innerHTML = inputWithDecimalCode;
-  return element.value;
+  let result = element.value;
+
+  // Convert <br>, <br/>, and <br /> tags to newlines
+  result = result.replace(/<br\s*\/?>/gi, "\n");
+
+  return result;
 };
 
 export const getTransformAttr = (el: Element) => {
